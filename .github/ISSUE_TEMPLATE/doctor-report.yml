@@ -1,0 +1,56 @@
+name: Doctor report
+description: Tell us what Doctor found on your computer and how the install went.
+title: "Doctor report: "
+labels: ["doctor-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying skilled. This issue is public: leave out private paths, project names and skill contents.
+  - type: input
+    id: version
+    attributes:
+      label: skilled version
+      description: skilled → About skilled
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: gatekeeper
+    attributes:
+      label: Did macOS or Windows block the first launch?
+      options:
+        - "No, it opened"
+        - "Yes, I got past it with Open Anyway"
+        - "Yes, I got past it with xattr in Terminal"
+        - "Windows: I got past SmartScreen with Run anyway"
+        - "Yes, and I could not get past it"
+    validations:
+      required: true
+  - type: checkboxes
+    id: agents
+    attributes:
+      label: Which agents do you use?
+      options:
+        - label: Claude Code
+        - label: Codex
+        - label: OpenCode
+        - label: GitHub Copilot
+        - label: Antigravity
+  - type: textarea
+    id: found
+    attributes:
+      label: What did Doctor find that was useful?
+      description: The findings you acted on or were glad to see. Counts are enough.
+    validations:
+      required: true
+  - type: textarea
+    id: noise
+    attributes:
+      label: What was noise?
+      description: Findings that were wrong or that you did not care about, and why.
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else?
+      description: Bugs, missing features, what you expected to see.
